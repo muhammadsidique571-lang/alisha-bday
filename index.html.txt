@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love Alisha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    color: white;
+    text-align: center;
+}
+
+section {
+    display: none;
+    padding: 40px 20px;
+}
+
+section.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2.4em;
+}
+
+.animated-title {
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px white; }
+    50% { text-shadow: 0 0 20px pink; }
+    100% { text-shadow: 0 0 5px white; }
+}
+
+button {
+    background: #ff2e63;
+    border: none;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin: 20px 0;
+}
+
+.paragraph {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 1.1em;
+}
+
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(25); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="active">
+    <h1 class="animated-title">My Love 💖 Alisha</h1>
+    <p>A special surprise just for you</p>
+    <button onclick="nextPage()">Open Gift 🎁</button>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+    <h1>Five Little Surprises ✨</h1>
+    <p>Open all gifts one by one</p>
+
+    <button onclick="openGift()">Open Gift 1 🎁</button><br>
+    <button onclick="openGift()">Open Gift 2 🎁</button><br>
+    <button onclick="openGift()">Open Gift 3 🎁</button><br>
+    <button onclick="openGift()">Open Gift 4 🎁</button><br>
+    <button onclick="openGift()">Open Gift 5 🎁</button>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+    <h1>Just For You 🎆</h1>
+    <p>Because you are my happiness</p>
+    <button onclick="fireworks()">Next</button>
+</section>
+
+<!-- PAGE 4 -->
+<section>
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+    <h2>My Love Alisha ❤️</h2>
+    <button onclick="nextPage()">Final Surprise</button>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+    <h1 class="animated-title">My Love 💕 Alisha</h1>
+
+    <!-- PHOTO -->
+    <!-- اسی فولڈر میں photo.jpg رکھیں -->
+    <img src="photo.jpg" class="photo" alt="My Love">
+
+    <div class="paragraph">
+        My love,  
+        today is not just your birthday, it is the day the most beautiful soul came into this world.  
+        You are my peace, my happiness, and my biggest blessing.  
+
+        Every smile of yours makes my heart feel alive,  
+        and every moment with you is precious to me.  
+
+        I truly love you with all my heart.  
+        May your life be filled with endless joy, love, and success.  
+
+        💖  
+        <strong>Happy Birthday My Love Alisha. You mean everything to me.</strong> 🎂🎉
+    </div>
+</section>
+
+<script>
+let currentPage = 0;
+let giftsOpened = 0;
+const sections = document.querySelectorAll("section");
+
+function nextPage() {
+    sections[currentPage].classList.remove("active");
+    currentPage++;
+    sections[currentPage].classList.add("active");
+}
+
+function openGift() {
+    giftsOpened++;
+    if (giftsOpened >= 5) {
+        nextPage();
+    }
+}
+
+function fireworks() {
+    for (let i = 0; i < 30; i++) {
+        let f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random() * window.innerWidth + "px";
+        f.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+    }
+    setTimeout(nextPage, 1200);
+}
+</script>
+
+</body>
+</html>
